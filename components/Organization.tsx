@@ -10,10 +10,10 @@ const tabs = [
 ];
 
 const mainBoard = [
-  { role: "1. Vorsitzender", name: "Volker Epple" },
-  { role: "2. Vorsitzender", name: "Helmut Bolay" },
-  { role: "Schatzmeister", name: "Helmut Eck" },
-  { role: "Geschäftsstellenleiterin", name: "Sandra Koch" }
+  { role: "1. Vorsitzender", name: "Volker Epple", image: "/team/volker-epple.jpg" },
+  { role: "2. Vorsitzender", name: "Helmut Bolay", image: "/team/helmut-bolay.jpg" },
+  { role: "Schatzmeister", name: "Helmut Eck", image: "/team/helmut-eck.jpg" },
+  { role: "Geschäftsstellenleiterin", name: "Sandra Koch", image: "/team/sandra-koch.jpg" }
 ];
 
 const committee = [
@@ -176,14 +176,16 @@ export const Organization: React.FC<OrganizationProps> = ({ onNavigateLeitbild, 
                 {/* Executive Board Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16 md:mb-24">
                   {mainBoard.map((member, idx) => (
-                    <div key={idx} className="group aspect-square relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-zinc-100 shadow-sm border border-black/5 flex flex-col">
-                      <div className="flex-1 flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" fill="none" className="w-1/3 h-1/3 text-black/15" aria-hidden="true">
-                          <circle cx="12" cy="8" r="4" fill="currentColor" />
-                          <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="currentColor" />
-                        </svg>
+                    <div key={idx} className="group relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-zinc-100 shadow-sm border border-black/5 flex flex-col">
+                      <div className="aspect-square overflow-hidden">
+                        <img
+                          src={member.image}
+                          alt={`${member.name}, ${member.role}`}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
                       </div>
-                      <div className="p-6 md:p-8 pt-0">
+                      <div className="p-6 md:p-8">
                         <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-black/40 mb-1 block">{member.role}</span>
                         <h3 className="text-lg md:text-xl font-black text-black leading-tight">{member.name}</h3>
                       </div>

@@ -51,12 +51,13 @@ interface Ansprechpartner {
   role: string;
   name: string;
   email: string;
+  image: string;
 }
 
 const abteilungsleitung: Ansprechpartner[] = [
-  { role: "Abteilungsleiter", name: "Helmut Eck", email: "helandr@arcor.de" },
-  { role: "Stellv. Abteilungsleiter und Tourenbetreuung", name: "Harald Schaber", email: "harald.schaber@t-online.de" },
-  { role: "Schriftführerin", name: "Susanne Heizmann", email: "susanne.heizmann@web.de" },
+  { role: "Abteilungsleiter", name: "Helmut Eck", email: "helandr@arcor.de", image: "/team/helmut-eck-portrait.jpg" },
+  { role: "Stellv. Abteilungsleiter und Tourenbetreuung", name: "Harald Schaber", email: "harald.schaber@t-online.de", image: "/team/harald-schaber.jpg" },
+  { role: "Schriftführerin", name: "Susanne Heizmann", email: "susanne.heizmann@web.de", image: "/team/susanne-heizmann.jpg" },
 ];
 
 export const Rad: React.FC<RadProps> = ({
@@ -202,6 +203,12 @@ export const Rad: React.FC<RadProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
             {abteilungsleitung.map((person, idx) => (
               <div key={idx}>
+                <img
+                  src={person.image}
+                  alt={person.name}
+                  loading="lazy"
+                  className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover mb-5 ring-2 ring-white/10"
+                />
                 <span className="text-[#D4FF6B] font-black uppercase tracking-widest text-xs mb-2 block">{person.role}</span>
                 <h4 className="text-lg font-black mb-2">{person.name}</h4>
                 <div className="flex flex-col gap-1">
