@@ -32,7 +32,7 @@ const departments = [
   },
   {
     title: "Rad",
-    image: "/Rad.jpg",
+    image: "/rad-kachel.jpg",
     tag: "Outdoor",
     link: "/rad",
     internal: true,
