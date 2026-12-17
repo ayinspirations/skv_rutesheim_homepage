@@ -6,7 +6,7 @@ export const SITE_URL = 'https://skv-rutesheim.de';
 
 export type Page =
   | 'home' | 'membership' | 'clubhouse' | 'leitbild'
-  | 'handball' | 'turnen' | 'rad' | 'saenger' | 'sportabzeichen'
+  | 'handball' | 'rad' | 'saenger' | 'sportabzeichen'
   | 'impressum' | 'datenschutz';
 
 export interface PageSeo { path: string; title: string; description: string }
@@ -36,11 +36,6 @@ export const pageSeo: Record<Page, PageSeo> = {
     path: '/handball',
     title: 'Handball – SKV Rutesheim',
     description: 'Handballabteilung der SKV Rutesheim: Mannschaften, Trainingszeiten, Termine und Kontakt – von den Minis bis zu den Aktiven.',
-  },
-  turnen: {
-    path: '/turnen',
-    title: 'Turnen & Schwimmen – SKV Rutesheim',
-    description: 'Turnabteilung der SKV Rutesheim: Kinder- und Jugendsport, Wettkampfturnen, Gesundheits- und Fitnesskurse, Schwimmschule, Termine und Ergebnisse.',
   },
   rad: {
     path: '/rad',

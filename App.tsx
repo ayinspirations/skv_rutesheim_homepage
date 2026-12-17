@@ -14,14 +14,13 @@ import { Membership } from './components/Membership';
 import { Clubhouse } from './components/Clubhouse';
 import { Leitbild } from './components/Leitbild';
 import { Handball } from './components/Handball';
-import { Turnen } from './components/Turnen';
 import { Rad } from './components/Rad';
 import { Saenger } from './components/Saenger';
 import { Sportabzeichen } from './components/Sportabzeichen';
 import { Impressum, Datenschutz } from './components/Legal';
 
 // Jede Seite ist per eigener URL direkt aufrufbar (siehe seo.ts; beim Build entsteht pro
-// Seite eine statische HTML-Datei, damit der Server /turnen usw. direkt ausliefert).
+// Seite eine statische HTML-Datei, damit der Server /handball usw. direkt ausliefert).
 const pageFromPath = (): Page => pageFromPathname(window.location.pathname);
 
 const setMeta = (selector: string, attr: string, value: string) => {
@@ -75,7 +74,6 @@ function App() {
             <Organization onNavigateLeitbild={() => setCurrentPage('leitbild')} onNavigateMembership={() => setCurrentPage('membership')} />
             <Departments
               onNavigateHandball={() => setCurrentPage('handball')}
-              onNavigateTurnen={() => setCurrentPage('turnen')}
               onNavigateRad={() => setCurrentPage('rad')}
               onNavigateSaenger={() => setCurrentPage('saenger')}
               onNavigateSportabzeichen={() => setCurrentPage('sportabzeichen')}
@@ -100,9 +98,6 @@ function App() {
           <Handball onBack={() => setCurrentPage('home')} />
         )}
 
-        {currentPage === 'turnen' && (
-          <Turnen onBack={() => setCurrentPage('home')} />
-        )}
 
         {currentPage === 'rad' && (
           <Rad onBack={() => setCurrentPage('home')} />

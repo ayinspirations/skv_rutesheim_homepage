@@ -12,9 +12,8 @@ const departments = [
     title: "Turnen & Schwimmen",
     image: "/bilder/turnen.jpg",
     tag: "Vielseitig",
-    link: "/turnen",
-    internal: true,
-    route: "turnen"
+    // Die Turnabteilung betreibt ihre Seiten selbst (eigene Domain).
+    link: "https://skv-rutesheim-turnen.de/index.php"
   },
   {
     title: "Handball",
@@ -65,16 +64,14 @@ const departments = [
 
 interface DepartmentsProps {
   onNavigateHandball?: () => void;
-  onNavigateTurnen?: () => void;
   onNavigateRad?: () => void;
   onNavigateSaenger?: () => void;
   onNavigateSportabzeichen?: () => void;
 }
 
-export const Departments: React.FC<DepartmentsProps> = ({ onNavigateHandball, onNavigateTurnen, onNavigateRad, onNavigateSaenger, onNavigateSportabzeichen }) => {
+export const Departments: React.FC<DepartmentsProps> = ({ onNavigateHandball, onNavigateRad, onNavigateSaenger, onNavigateSportabzeichen }) => {
   const internalRoutes: Record<string, (() => void) | undefined> = {
     handball: onNavigateHandball,
-    turnen: onNavigateTurnen,
     rad: onNavigateRad,
     saenger: onNavigateSaenger,
     sportabzeichen: onNavigateSportabzeichen,
