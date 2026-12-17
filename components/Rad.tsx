@@ -47,10 +47,19 @@ const downloads: DownloadCard[] = [
   },
 ];
 
+const sicherheitsregeln = [
+  "Du hältst Dich an die Straßenverkehrsordnung",
+  "Dein Fahrrad ist verkehrssicher",
+  "Du trägst einen Helm (kein Helmzwang)",
+  "Jeder Teilnehmer fährt auf eigenes Risiko und ist für seine Unfall- bzw. Krankenversicherung selbst verantwortlich",
+  "Einhaltung der StVO.",
+  "Der/die ehrenamtlich tätige Tourenleiter/in kann keine Haftung übernehmen.",
+];
+
 interface Ansprechpartner {
-  role: string;
+  role?: string;
   name: string;
-  email: string;
+  email?: string;
   image: string;
 }
 
@@ -58,6 +67,7 @@ const abteilungsleitung: Ansprechpartner[] = [
   { role: "Abteilungsleiter", name: "Helmut Eck", email: "helandr@arcor.de", image: "/team/helmut-eck-portrait.jpg" },
   { role: "Stellv. Abteilungsleiter und Tourenbetreuung", name: "Harald Schaber", email: "harald.schaber@t-online.de", image: "/team/harald-schaber.jpg" },
   { role: "Schriftführerin", name: "Susanne Heizmann", email: "susanne.heizmann@web.de", image: "/team/susanne-heizmann.jpg" },
+  { name: "Elisabeth Radtke", image: "/team/elisabeth-radke.jpg" },
 ];
 
 export const Rad: React.FC<RadProps> = ({
@@ -166,6 +176,18 @@ export const Rad: React.FC<RadProps> = ({
                 zum Treffpunkt und fahrt mit.
               </p>
             </div>
+
+            <div className="pt-10 border-t border-black/5">
+              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-black/30 mb-6">Unsere Regeln zur Sicherheit</h3>
+              <ol className="space-y-3">
+                {sicherheitsregeln.map((regel, idx) => (
+                  <li key={idx} className={`flex gap-4 text-sm ${idx === sicherheitsregeln.length - 1 ? 'font-black text-black' : bodyText}`}>
+                    <span className="font-black text-black/30 shrink-0 w-4">{idx + 1}.</span>
+                    <span>{regel}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -200,7 +222,7 @@ export const Rad: React.FC<RadProps> = ({
       <section id="kontakt" className="px-6 scroll-mt-32">
         <div className="max-w-7xl mx-auto bg-black text-white rounded-[3rem] p-10 md:p-20">
           <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-14">Ansprechpartner</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {abteilungsleitung.map((person, idx) => (
               <div key={idx}>
                 <img
@@ -209,7 +231,9 @@ export const Rad: React.FC<RadProps> = ({
                   loading="lazy"
                   className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover mb-5 ring-2 ring-white/10"
                 />
-                <span className="text-[#D4FF6B] font-black uppercase tracking-widest text-xs mb-2 block">{person.role}</span>
+                {person.role && (
+                  <span className="text-[#D4FF6B] font-black uppercase tracking-widest text-xs mb-2 block">{person.role}</span>
+                )}
                 <h4 className="text-lg font-black mb-2">{person.name}</h4>
                 <div className="flex flex-col gap-1">
                   {person.email && (
