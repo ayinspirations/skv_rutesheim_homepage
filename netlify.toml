@@ -13,12 +13,20 @@
   status = 301
   force = true
 
-# Alte Unterseiten der bisherigen Homepage (z. B. /turnen/Wettk2026/...htm) auf die neue
-# Turnen-Seite umleiten. Greift nur, wenn es die Datei nicht gibt (/turnen selbst bleibt).
+# Die Turnabteilung betreibt ihre Seiten selbst unter skv-rutesheim-turnen.de.
+# Alte Links (/turnen und /turnen/...) dorthin weiterleiten
+# (entspricht: RewriteRule ^turnen/(.*)$ https://skv-rutesheim-turnen.de/$1 [R=301,L]).
+[[redirects]]
+  from = "/turnen"
+  to = "https://skv-rutesheim-turnen.de/index.php"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/turnen/*"
-  to = "/turnen"
+  to = "https://skv-rutesheim-turnen.de/:splat"
   status = 301
+  force = true
 
 # Volleyball-Seite liegt unter /volleyball/ (Quelle: public/skv-rutesheim-volleyball).
 [[redirects]]
