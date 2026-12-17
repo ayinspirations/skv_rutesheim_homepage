@@ -176,18 +176,18 @@ export const Organization: React.FC<OrganizationProps> = ({ onNavigateLeitbild, 
                 {/* Executive Board Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16 md:mb-24">
                   {mainBoard.map((member, idx) => (
-                    <div key={idx} className="group relative aspect-square rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-sm">
+                    <div key={idx} className="group relative aspect-square rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-sm isolate [transform:translateZ(0)]">
                       <img
                         src={member.image}
                         alt={`${member.name}, ${member.role}`}
                         loading="lazy"
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="absolute inset-0 w-full h-full object-cover will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                       />
                       {/* Name im Bild: dezent unten, beim Hover größer mit weichem Verlauf */}
                       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
-                      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-white transition-transform duration-500 ease-out translate-y-1 group-hover:translate-y-0">
+                      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-white will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-1 group-hover:translate-y-0">
                         <span className="block text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-white/75 mb-0.5">{member.role}</span>
-                        <h3 className="font-black leading-tight text-base md:text-lg transition-all duration-500 group-hover:text-xl md:group-hover:text-2xl drop-shadow-sm">{member.name}</h3>
+                        <h3 className="font-black leading-tight text-base md:text-lg origin-bottom-left will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.2]">{member.name}</h3>
                       </div>
                     </div>
                   ))}
