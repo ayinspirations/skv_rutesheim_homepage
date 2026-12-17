@@ -161,8 +161,8 @@ export const Rad: React.FC<RadProps> = ({
             <div className="pt-10 border-t border-black/5">
               <h3 className="text-xs font-black uppercase tracking-[0.3em] text-black/30 mb-4">Mitfahren?</h3>
               <p className={`${bodyText} text-sm`}>
-                Gäste sind bei uns jederzeit herzlich willkommen — ihr müsst kein Vereinsmitglied sein, um bei
-                einer unserer Touren mitzufahren. Kommt einfach zum Treffpunkt und fahrt mit.
+                Gäste sind bei uns jederzeit willkommen, um bei einer unserer Touren mitzufahren. Kommt einfach
+                zum Treffpunkt und fahrt mit.
               </p>
             </div>
           </div>
