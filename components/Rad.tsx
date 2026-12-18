@@ -67,7 +67,7 @@ const abteilungsleitung: Ansprechpartner[] = [
   { role: "Abteilungsleiter", name: "Helmut Eck", email: "helandr@arcor.de", image: "/team/helmut-eck-portrait.jpg" },
   { role: "Stellv. Abteilungsleiter und Tourenbetreuung", name: "Harald Schaber", email: "harald.schaber@t-online.de", image: "/team/harald-schaber.jpg" },
   { role: "Schriftführerin", name: "Susanne Heizmann", email: "susanne.heizmann@web.de", image: "/team/susanne-heizmann.jpg" },
-  { name: "Elisabeth Radtke", image: "/team/elisabeth-radke.jpg" },
+  { role: "Routen-/Kartenpflege und Teamkapitänin Stadtradeln", name: "Elisabeth Radtke", email: "uwe.radke@gmx.de", image: "/team/elisabeth-radke.jpg" },
 ];
 
 export const Rad: React.FC<RadProps> = ({
