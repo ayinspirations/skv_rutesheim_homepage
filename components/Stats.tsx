@@ -42,7 +42,7 @@ export const Stats: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-3 gap-3 md:gap-6">
           <StatCard label="Abteilungen" value={8} />
-          <StatCard label="Mitglieder" value={1950} suffix="+" />
+          <StatCard label="Mitglieder" value={2000} suffix="+" />
           <StatCard label="Teams" value={26} />
         </div>
       </div>
