@@ -6,8 +6,10 @@ import { umamiEnabled } from '../analytics';
 // Hinweis: Rechtstexte bei Änderungen am Angebot (z. B. neue Einbindungen, Formulare, Tracking)
 // unbedingt mit anpassen. Stand siehe STAND unten.
 
-const STAND = 'November 2026';
+const STAND = 'Januar 2027';
 const EMAIL = 'post@skv-rutesheim.de';
+// Vereinsname exakt wie im Vereinsregister eingetragen.
+const REGISTERNAME = 'Sport- und Kulturvereinigung 1945 Rutesheim e. V.';
 
 const LegalLayout: React.FC<{ onBack: () => void; eyebrow: string; title: string; children: React.ReactNode }> = ({ onBack, eyebrow, title, children }) => (
   <div className="pt-24 pb-32">
@@ -34,6 +36,7 @@ const LegalLayout: React.FC<{ onBack: () => void; eyebrow: string; title: string
 );
 
 const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>;
+const Phone = () => <a href="tel:+49715258111">07152 / 58111</a>;
 const Ext: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 );
@@ -43,7 +46,8 @@ export const Impressum: React.FC<{ onBack: () => void; onNavigateDatenschutz: ()
     <section>
       <h2>Angaben gemäß § 5 DDG</h2>
       <p>
-        <strong className="text-black">SKV Rutesheim 1945 e. V.</strong><br />
+        <strong className="text-black">{REGISTERNAME}</strong><br />
+        (SKV Rutesheim)<br />
         Robert-Bosch-Str. 55<br />
         71277 Rutesheim
       </p>
@@ -52,6 +56,7 @@ export const Impressum: React.FC<{ onBack: () => void; onNavigateDatenschutz: ()
     <section>
       <h2>Kontakt</h2>
       <p>
+        Telefon: <Phone /><br />
         E-Mail: <Mail /><br />
         Internet: <a href="https://skv-rutesheim.de">www.skv-rutesheim.de</a>
       </p>
@@ -61,8 +66,8 @@ export const Impressum: React.FC<{ onBack: () => void; onNavigateDatenschutz: ()
       <h2>Vertretung</h2>
       <p>Der Verein wird gerichtlich und außergerichtlich vertreten durch den Vorstand:</p>
       <p>
-        Volker Epple<br />
-        Helmut Bolay
+        Volker Epple (1. Vorsitzender)<br />
+        Helmut Bolay (2. Vorsitzender)
       </p>
     </section>
 
@@ -70,15 +75,15 @@ export const Impressum: React.FC<{ onBack: () => void; onNavigateDatenschutz: ()
       <h2>Registereintrag</h2>
       <p>
         Eintragung im Vereinsregister<br />
-        Registergericht: Amtsgericht Leonberg<br />
-        Registernummer: 146
+        Registergericht: Amtsgericht Stuttgart<br />
+        Registernummer: VR 250146
       </p>
     </section>
 
     <section>
       <h2>Inhaltlich verantwortlich</h2>
       <p>
-        SKV Rutesheim 1945 e. V., vertreten durch den Vorstand<br />
+        {REGISTERNAME}, vertreten durch den Vorstand<br />
         Robert-Bosch-Str. 55, 71277 Rutesheim
       </p>
     </section>
@@ -209,11 +214,13 @@ export const Datenschutz: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       <h2>1. Verantwortlicher</h2>
       <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
       <p>
-        <strong className="text-black">SKV Rutesheim 1945 e. V.</strong><br />
+        <strong className="text-black">{REGISTERNAME}</strong><br />
+        (SKV Rutesheim)<br />
         Robert-Bosch-Str. 55<br />
         71277 Rutesheim<br />
+        Telefon: <Phone /><br />
         E-Mail: <Mail /><br />
-        Vertreten durch den Vorstand: Volker Epple, Helmut Bolay
+        Vertreten durch den Vorstand: Volker Epple (1. Vorsitzender), Helmut Bolay (2. Vorsitzender)
       </p>
       <p>Bei Fragen zum Datenschutz erreichen Sie uns jederzeit unter der oben genannten Adresse.</p>
     </section>
