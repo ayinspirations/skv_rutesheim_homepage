@@ -1,5 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 const departments = [
   {
@@ -104,9 +105,28 @@ export const Departments: React.FC<DepartmentsProps> = ({ onNavigateHandball, on
   );
 };
 
+// Mobil (< 768px) fahren die Kacheln voll sichtbar von unten ins Bild und zoomen dabei leicht auf.
+const MOBILE_QUERY = '(max-width: 767px)';
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(MOBILE_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return isMobile;
+};
+
 const DepartmentCard: React.FC<{ title: string; image: string; tag: string; index: number; link?: string; onClick?: () => void }> = ({ title, image, tag, index, link, onClick }) => {
   const ref = useRef<HTMLElement>(null);
   const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = useIsMobile();
+  // Zoom hängt direkt an der Scrollposition: Start, wenn die Kachel unten erscheint; Ende, wenn sie ganz im Bild ist.
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: wrapperRef, offset: ['start end', 'end end'] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
   const hasIO = typeof IntersectionObserver !== 'undefined';
   const [isVisible, setIsVisible] = useState(!hasIO || prefersReducedMotion);
 
@@ -139,15 +159,16 @@ const DepartmentCard: React.FC<{ title: string; image: string; tag: string; inde
     : {};
 
   return (
+    <motion.div ref={wrapperRef} style={{ scale: isMobile && !prefersReducedMotion ? scale : 1 }}>
     <Tag
       ref={ref}
       {...linkProps}
-      style={{
+      style={isMobile ? { opacity: 1 } : {
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(48px)',
         transition: prefersReducedMotion ? 'none' : `opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.08}s, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.08}s`,
       }}
-      className="group relative aspect-square overflow-hidden rounded-[2rem] md:rounded-[3rem] bg-zinc-100 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.1)] md:hover:-translate-y-2.5 md:hover:scale-[1.02] transition-transform duration-500"
+      className="group relative block aspect-square overflow-hidden rounded-[2rem] md:rounded-[3rem] bg-zinc-100 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.1)] md:hover:-translate-y-2.5 md:hover:scale-[1.02] md:transition-transform md:duration-500"
     >
       <img 
         src={image} 
@@ -167,5 +188,6 @@ const DepartmentCard: React.FC<{ title: string; image: string; tag: string; inde
         <div className="h-[1.5px] w-0 bg-[#D4FF6B] group-hover:w-16 transition-all duration-700 mt-3 rounded-full"></div>
       </div>
     </Tag>
+    </motion.div>
   );
 };
