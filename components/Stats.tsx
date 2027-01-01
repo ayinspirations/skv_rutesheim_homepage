@@ -52,11 +52,12 @@ export const Stats: React.FC = () => {
 
 const StatCard: React.FC<{ label: string; value: number; suffix?: string }> = ({ label, value, suffix }) => (
   <motion.div 
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
+    // Nur einblenden, nicht verschieben: Die Kacheln sollen beim Scrollen nicht nach oben springen.
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 1 }}
     transition={{ duration: 0.8, ease: "easeOut" }}
     viewport={{ once: true }}
-    className="bg-white p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_4px_30px_rgba(0,0,0,0.03)] border border-black/5 flex flex-col items-center justify-center text-center group hover:shadow-xl transition-all duration-500"
+    className="bg-white p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_4px_30px_rgba(0,0,0,0.03)] border border-black/5 flex flex-col items-center justify-center text-center group hover:shadow-xl transition-shadow duration-500"
   >
     <span className="text-3xl md:text-6xl font-black tracking-tight text-black mb-1 md:mb-4">
       <Counter value={value} suffix={suffix} />
