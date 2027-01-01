@@ -124,6 +124,7 @@ export const Impressum: React.FC<{ onBack: () => void; onNavigateDatenschutz: ()
       <h3>Bildnachweise</h3>
       <ul>
         <li>Einzelne Symbolbilder: <Ext href="https://unsplash.com">Unsplash</Ext>, <Ext href="https://www.pexels.com/de-de/">Pexels</Ext> und <Ext href="https://pixabay.com/de/">Pixabay</Ext> (jeweilige Lizenz des Anbieters)</li>
+        <li>Kachelbild „Turnen &amp; Schwimmen“ (Startseite): mit künstlicher Intelligenz (KI) erstelltes Symbolbild; die abgebildete Person ist nicht real</li>
         <li>Übrige Fotos und Grafiken: SKV Rutesheim 1945 e. V. bzw. die jeweiligen Abteilungen</li>
       </ul>
     </section>
