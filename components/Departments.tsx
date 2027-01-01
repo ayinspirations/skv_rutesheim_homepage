@@ -105,7 +105,8 @@ export const Departments: React.FC<DepartmentsProps> = ({ onNavigateHandball, on
   );
 };
 
-// Mobil (< 768px) fahren die Kacheln voll sichtbar von unten ins Bild und zoomen dabei leicht auf.
+// Mobil (< 768px) fahren die Kacheln voll sichtbar und in fester Größe von unten ins Bild;
+// nur das Foto in der Kachel zoomt dabei leicht.
 const MOBILE_QUERY = '(max-width: 767px)';
 const useIsMobile = () => {
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(MOBILE_QUERY).matches);
@@ -123,10 +124,15 @@ const DepartmentCard: React.FC<{ title: string; image: string; tag: string; inde
   const ref = useRef<HTMLElement>(null);
   const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const isMobile = useIsMobile();
-  // Zoom hängt direkt an der Scrollposition: Start, wenn die Kachel unten erscheint; Ende, wenn sie ganz im Bild ist.
+  // Beides hängt direkt an der Scrollposition (keine zeitgesteuerte Animation, daher kein Sprung).
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: wrapperRef, offset: ['start end', 'end end'] });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const scrollAnimated = isMobile && !prefersReducedMotion;
+  // Kachel: gleitet die letzten Pixel nach oben, bis sie ganz im Bild ist.
+  const { scrollYProgress: enter } = useScroll({ target: wrapperRef, offset: ['start end', 'end end'] });
+  const y = useTransform(enter, [0, 1], [48, 0]);
+  // Foto: zoomt von leicht vergrößert auf normal, bis die Kachel in der Bildschirmmitte steht.
+  const { scrollYProgress: toCenter } = useScroll({ target: wrapperRef, offset: ['start end', 'center center'] });
+  const imageScale = useTransform(toCenter, [0, 1], [1.2, 1]);
   const hasIO = typeof IntersectionObserver !== 'undefined';
   const [isVisible, setIsVisible] = useState(!hasIO || prefersReducedMotion);
 
@@ -159,7 +165,7 @@ const DepartmentCard: React.FC<{ title: string; image: string; tag: string; inde
     : {};
 
   return (
-    <motion.div ref={wrapperRef} style={{ scale: isMobile && !prefersReducedMotion ? scale : 1 }}>
+    <motion.div ref={wrapperRef} style={{ y: scrollAnimated ? y : 0 }}>
     <Tag
       ref={ref}
       {...linkProps}
@@ -168,13 +174,15 @@ const DepartmentCard: React.FC<{ title: string; image: string; tag: string; inde
         transform: isVisible ? 'translateY(0)' : 'translateY(48px)',
         transition: prefersReducedMotion ? 'none' : `opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.08}s, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.08}s`,
       }}
-      className="group relative block aspect-square overflow-hidden rounded-[2rem] md:rounded-[3rem] bg-zinc-100 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.1)] md:hover:-translate-y-2.5 md:hover:scale-[1.02] md:transition-transform md:duration-500"
+      className="group relative isolate block aspect-square overflow-hidden rounded-[2rem] md:rounded-[3rem] bg-zinc-100 cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.1)] md:hover:-translate-y-2.5 md:hover:scale-[1.02] md:transition-transform md:duration-500"
     >
-      <img 
-        src={image} 
-        alt={title} 
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-      />
+      <motion.div className="absolute inset-0" style={{ scale: scrollAnimated ? imageScale : 1 }}>
+        <img 
+          src={image} 
+          alt={title} 
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 md:group-hover:scale-110"
+        />
+      </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
       
       <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
