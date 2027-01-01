@@ -14,7 +14,6 @@ import { umamiScriptTag } from './analytics';
 // Liegt eine Datei bereits in public/bilder/, wird diese verwendet.
 const REMOTE_IMAGES: Record<string, string> = {
   'bilder/fussball.jpg': 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1000&fm=jpg',
-  'bilder/turnen.jpg': 'https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&q=80&w=1000&fm=jpg',
   'bilder/tischtennis.jpg': 'https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?auto=format&fit=crop&q=80&w=1000&fm=jpg',
   'bilder/vereinsheim-innen.jpg': 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=2070&fm=jpg',
 };
